@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proofly — Service Certificate</title>
+<style>
+:root{--navy:#0b1f3a;--navy2:#122c52;--emerald:#059669;--emerald2:#10b981;--ink:#0f1c2e;--mut:#64748b;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f6fa;color:var(--ink);padding:22px 14px 50px}
+.cert{max-width:540px;margin:0 auto}
+.head{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:18px 18px 0 0;padding:28px 24px;text-align:center}
+.head .logo{font-size:28px;font-weight:800;letter-spacing:-.5px}.head .logo span{color:var(--emerald2)}
+.head p{color:#94a3b8;font-size:13.5px;margin:6px 0 0;line-height:1.55}
+.body{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px;padding:24px;box-shadow:0 4px 24px rgba(11,31,58,.07)}
+.badge{display:inline-block;font-size:12.5px;font-weight:800;padding:5px 13px;border-radius:999px;background:#d1fae5;color:#065f46}
+.badge.claimed{background:#fef3c7;color:#92400e}.badge.expired{background:#fee2e2;color:#991b1b}.badge.completed{background:#e2e8f0;color:#475569}
+.center{text-align:center}.mut{color:var(--mut);font-size:13.5px}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #eef2f7;font-size:15px}
+.kv span{color:var(--mut)}.kv b{text-align:right}
+.qr{display:block;margin:20px auto 6px;width:180px;height:180px}
+.btn{display:block;width:100%;background:var(--emerald);color:#fff;border:0;padding:14px;border-radius:12px;font-weight:800;font-size:15.5px;cursor:pointer;font-family:inherit;margin-top:18px}
+.btn:hover{background:#047857}.btn:disabled{background:#cbd5e1;cursor:default}
+.foot{text-align:center;color:var(--mut);font-size:12.5px;margin-top:18px;line-height:1.6}
+</style></head><body>
+<div class="cert" id="app"><div class="body center mut">Loading certificate…</div></div>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+const dstr=s=>new Date(s).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const id=new URLSearchParams(location.search).get('id');
+async function load(){
+  const el=document.getElementById('app');
+  if(!id){el.innerHTML='<div class="body center"><b>No record ID in this link.</b></div>';return}
+  const res=await fetch('/api/repairs/'+encodeURIComponent(id));
+  if(!res.ok){el.innerHTML='<div class="body center"><b>Record not found.</b><p class="mut">This verification link is invalid or the record was removed.</p></div>';return}
+  const r=await res.json();
+  const days=Math.ceil((new Date(r.warranty_until)-Date.now())/864e5);
+  const st=(r.status==='active'&&days<=0)?'expired':r.status;
+  const label={active:'✓ Warranty active',claimed:'Warranty claimed',completed:'Repair completed',expired:'Warranty expired'}[st];
+  el.innerHTML=`
+  <div class="head"><div class="logo">Proof<span>ly</span></div>
+    <p>Digital proof of service<br>Every repair. Every proof. One place.</p></div>
+  <div class="body">
+    <div class="center"><span class="badge ${st}">${label}</span>
+      <p class="mut">${days>0?days+' days of warranty left · valid till '+dstr(r.warranty_until):'Warranty ended '+dstr(r.warranty_until)}</p></div>
+    <div class="kv"><span>Service ID</span><b>${esc(r.id)}</b></div>
+    <div class="kv"><span>Shop</span><b>${esc(r.shop_name)}</b></div>
+    <div class="kv"><span>Customer</span><b>${esc(r.customer_name)}</b></div>
+    <div class="kv"><span>Device</span><b>${esc(r.device)}</b></div>
+    <div class="kv"><span>Issue</span><b>${esc(r.issue)}</b></div>
+    <div class="kv"><span>Repair done</span><b>${esc(r.repair_done)}</b></div>
+    ${r.parts?`<div class="kv"><span>Parts replaced</span><b>${esc(r.parts)}</b></div>`:''}
+    <div class="kv"><span>Amount charged</span><b>${inr(r.cost_inr)}</b></div>
+    <div class="kv"><span>Repair date</span><b>${dstr(r.created_at)}</b></div>
+    <div class="kv"><span>Warranty</span><b>${r.warranty_days} days · till ${dstr(r.warranty_until)}</b></div>
+    <img class="qr" src="/api/repairs/${r.id}/qr.png" alt="QR code to this certificate">
+    <p class="mut center">Scan this QR anytime to verify this repair and warranty.<br>No paper bill needed.</p>
+    ${st==='active'?'<button class="btn" id="claim">Claim warranty</button>':''}
+  </div>
+  <p class="foot">Verified by Proofly · This page is the customer's digital warranty proof.<br>Show it at the shop for any warranty claim.</p>`;
+  const btn=document.getElementById('claim');
+  if(btn)btn.addEventListener('click',async()=>{
+    btn.disabled=true;btn.textContent='Sending claim…';
+    await fetch('/api/repairs/'+r.id,{method:'PATCH',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({status:'claimed',notes:'Warranty claimed by customer from QR page'})});
+    load();
+  });
+}
+load();
+</script></body></html>

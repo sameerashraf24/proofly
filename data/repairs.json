@@ -1,0 +1,50 @@
+[
+  {
+    "id": "PRF-048400",
+    "shop_name": "Sri Sai Mobile Care, Tirupati",
+    "customer_name": "Ramesh Kumar",
+    "customer_phone": "",
+    "device": "Redmi Note 12",
+    "issue": "Display cracked",
+    "repair_done": "Display unit replaced",
+    "parts": "Original display unit",
+    "cost_inr": 3499,
+    "warranty_days": 90,
+    "status": "active",
+    "created_at": "2026-12-22T17:06:06.694Z",
+    "warranty_until": "2027-03-22T17:06:06.694Z",
+    "notes": ""
+  },
+  {
+    "id": "PRF-DEMO01",
+    "shop_name": "Sri Sai Mobile Care, Tirupati",
+    "customer_name": "Ramesh Kumar",
+    "customer_phone": "",
+    "device": "Redmi Note 12",
+    "issue": "Display cracked, touch not working",
+    "repair_done": "Display unit replaced, touch tested OK",
+    "parts": "Original display unit",
+    "cost_inr": 3499,
+    "warranty_days": 90,
+    "status": "active",
+    "created_at": "2026-12-16T17:02:44.962Z",
+    "warranty_until": "2027-03-16T17:02:44.962Z",
+    "notes": "Demo record"
+  },
+  {
+    "id": "PRF-DEMO02",
+    "shop_name": "Sri Sai Mobile Care, Tirupati",
+    "customer_name": "Priya Sharma",
+    "customer_phone": "",
+    "device": "HP Pavilion Laptop",
+    "issue": "Battery swelling, backup 40 minutes",
+    "repair_done": "Battery replaced, charging cycle tested",
+    "parts": "41Wh battery",
+    "cost_inr": 2899,
+    "warranty_days": 180,
+    "status": "active",
+    "created_at": "2026-12-20T17:02:44.962Z",
+    "warranty_until": "2027-06-18T17:02:44.962Z",
+    "notes": "Demo record"
+  }
+]
