@@ -26,7 +26,7 @@ h1{margin:0 0 4px;font-size:26px;letter-spacing:-.5px}
 .stat b{font-size:30px;display:block;letter-spacing:-.5px}
 .stat span{color:var(--mut);font-size:13px;font-weight:600}
 .stat .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
-.btn{display:inline-flex;align-items:center;gap:7px;background:var(--emerald);color:#fff;border:0;padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--emerald);color:#fff;border:0;padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;max-width:100%;min-width:0;text-align:center;white-space:normal;overflow-wrap:break-word}
 .btn:hover{background:#047857}.btn.navy{background:var(--navy)}.btn.ghost{background:#eef2f7;color:var(--ink)}
 .btn.small{padding:7px 11px;font-size:13px}.btn.danger{background:#fef2f2;color:var(--red)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -41,7 +41,8 @@ input,textarea,select{width:100%;padding:11px 12px;border:1px solid #cbd5e1;bord
 input:focus,textarea:focus,select:focus{outline:2px solid #a7f3d0;border-color:var(--emerald)}
 label{font-size:13px;font-weight:700;color:#334155;display:block;margin:14px 0 5px}
 .searchbar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
-.searchbar input{flex:1;min-width:200px}.searchbar select{width:auto}
+.searchbar input{flex:1 1 180px;min-width:0}.searchbar select{flex:1 1 150px;width:auto;min-width:0}
+.searchbar .btn{flex:1 1 auto}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
 .empty{text-align:center;color:var(--mut);padding:44px 20px}
 .empty b{display:block;font-size:17px;color:var(--ink);margin-bottom:6px}
@@ -58,13 +59,29 @@ label{font-size:13px;font-weight:700;color:#334155;display:block;margin:14px 0 5
 .qr{display:block;margin:18px auto 6px;width:190px;height:190px}
 @media(max-width:860px){
   .layout{flex-direction:column}
-  aside{width:100%;flex:none;height:auto;position:static;padding:14px}
+  aside{width:100%;flex:none;height:auto;position:static;padding:12px 14px}
+  .logo{font-size:21px;padding:0 2px}
   .tag{display:none}.side-foot{display:none}
-  nav{display:flex;gap:6px;overflow-x:auto}nav a{white-space:nowrap}
+  /* Header nav: wrap/shrink instead of horizontal scroll, so
+     '＋ New record' is never clipped off-screen at narrow widths */
+  nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  nav a{flex:1 1 0;min-width:0;justify-content:center;text-align:center;white-space:normal;overflow-wrap:break-word;padding:9px 6px;font-size:13.5px;margin-bottom:0}
   main{padding:20px 14px 50px}.stats{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}
   table,thead,tbody,tr,td{display:block}thead{display:none}
   tr{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
   td{border:0;padding:4px 0}
+  td .row{flex-wrap:wrap!important}
+  .row>.btn,.row>a.btn{flex:1 1 auto}
+}
+@media(max-width:480px){
+  h1{font-size:22px}
+  .card,.claude{padding:16px}
+  .cert-body{padding:18px}
+  .stats{gap:10px}.stat{padding:14px}.stat b{font-size:24px}
+  nav a{font-size:12.5px;padding:8px 4px;gap:5px}
+  .btn{padding:9px 12px;font-size:13px}
+  .kv{flex-wrap:wrap}.kv b{overflow-wrap:anywhere}
+  img{max-width:100%}
 }
 </style></head><body>
 <div class="layout">
